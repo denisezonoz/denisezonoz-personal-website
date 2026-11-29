@@ -307,7 +307,7 @@ main.page {
   z-index: 3;
   max-width: 1000px;
   margin: 0 auto;
-  padding: 40px 16px 120px;
+  padding: 40px 16px 60px;
 }
 
 h1.page-title {
@@ -381,6 +381,59 @@ h1.page-title {
 .portfolio-box li strong {
   color: var(--blossom-deep);
   font-weight: 600;
+}
+
+/* dates under a role, and the place/term line under a project */
+.card .role-dates,
+.card .project-meta {
+  margin: -6px 0 12px;
+  font-size: 0.85rem;
+  letter-spacing: 0.04em;
+  color: var(--ink-soft);
+}
+
+.card .project-meta {
+  margin-top: -4px;
+}
+
+/* a second role inside the same card */
+.card p + h3 {
+  margin-top: 22px;
+}
+
+.project-links {
+  margin-top: 16px;
+}
+
+.project-links a {
+  display: inline-block;
+  padding: 7px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(212, 95, 136, 0.5);
+  background: rgba(var(--milk), 0.6);
+  color: var(--blossom-deep);
+  font-size: 0.88rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition: background 0.2s, color 0.2s;
+}
+
+.project-links a:hover {
+  background: var(--blossom-deep);
+  color: #fff;
+}
+
+/* ---------- Footer (inner pages) ---------- */
+
+.site-footer {
+  position: relative;
+  z-index: 3;
+  padding: 0 16px 36px;
+  text-align: center;
+  font-size: 0.82rem;
+  letter-spacing: 0.03em;
+  color: var(--ink-soft);
+  text-shadow: 0 1px 10px rgba(var(--milk), 0.9);
 }
 
 /* ---------- Qualifications ---------- */
