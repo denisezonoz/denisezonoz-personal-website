@@ -145,76 +145,100 @@ body.home {
   transform: none;
 }
 
-/* Links that ride on the swans */
-.swan-links {
+/* Page links down the right-hand side of the pond */
+.side-nav {
   position: fixed;
-  left: 0;
-  right: 0;
-  bottom: 28px;
+  top: 50%;
+  right: clamp(20px, 4.5vw, 72px);
   z-index: 5;
   display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 10px;
-  padding: 0 16px;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: clamp(12px, 2vh, 20px);
+  transform: translateY(-50%);
 }
 
-.swan-tag {
-  --tint: 236, 133, 168;
+/* a soft, edgeless milky glow behind the list so it lifts off the water (no box) */
+.side-nav::before {
+  content: '';
+  position: absolute;
+  inset: -60px -50px -60px -90px;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(closest-side, rgba(var(--milk), 0.62), rgba(var(--milk), 0.28) 55%, transparent);
+}
+
+.side-nav a {
+  position: relative;
   display: inline-flex;
   align-items: center;
-  gap: 7px;
-  padding: 9px 15px;
-  border-radius: 999px;
-  border: 1px solid rgba(var(--tint), 0.85);
-  background: linear-gradient(135deg, rgba(var(--tint), 0.3), rgba(var(--milk), 0.62) 70%);
-  -webkit-backdrop-filter: blur(10px);
-  backdrop-filter: blur(10px);
-  color: var(--ink);
-  font-size: 13.5px;
-  font-weight: 500;
-  letter-spacing: 0.02em;
-  white-space: nowrap;
+  gap: 10px;
+  padding: 4px 0;
+  font-size: clamp(17px, 1.55vw, 22px);
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  color: #15384c;
   text-decoration: none;
-  transition: background 0.2s, border-color 0.2s, opacity 0.6s;
-  touch-action: manipulation;
+  text-shadow: 0 0 3px rgba(var(--milk), 1), 0 1px 14px rgba(var(--milk), 0.95), 0 0 28px rgba(var(--milk), 0.7);
+  transition: color 0.3s ease, transform 0.35s ease;
 }
 
-.swan-tag:hover,
-.swan-tag:focus-visible {
-  background: linear-gradient(135deg, rgba(var(--tint), 0.45), rgba(var(--milk), 0.85) 70%);
-  border-color: rgb(var(--tint));
-}
-
-.swan-tag:focus-visible {
-  outline: 2px solid var(--ink);
-  outline-offset: 3px;
-}
-
-.swan-tag svg {
-  flex: none;
-}
-
-/* once pond.js is running, each tag follows its swan */
-.swan-links.riding {
-  inset: 0;
-  bottom: auto;
-  display: block;
-  padding: 0;
-  pointer-events: none;
-}
-
-.swan-links.riding .swan-tag {
-  position: absolute;
-  top: 0;
-  left: 0;
-  opacity: 0;
-  pointer-events: auto;
-  will-change: transform;
-}
-
-.swan-links.riding.ready .swan-tag {
+/* a single cherry blossom petal (from images/petals.png) marks each link */
+.side-nav a::before {
+  content: '';
+  order: -1;
+  width: 17px;
+  height: 17px;
+  background: url('images/petals.png') 0 0 / 200% 200% no-repeat;
+  filter: saturate(1.6) drop-shadow(0 1px 3px rgba(150, 45, 85, 0.35));
   opacity: 1;
+  transform: rotate(-30deg);
+  transition: transform 0.6s cubic-bezier(.2, .7, .2, 1), opacity 0.3s ease;
+}
+
+.side-nav a:nth-child(2n)::before { background-position: 100% 0; }
+.side-nav a:nth-child(3n)::before { background-position: 0 100%; }
+.side-nav a:nth-child(4n)::before { background-position: 100% 100%; }
+
+/* a thin line draws in under the word on hover */
+.side-nav a::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 0;
+  height: 1.5px;
+  background: currentColor;
+  opacity: 0.7;
+  transition: width 0.35s ease;
+}
+
+.side-nav a:hover,
+.side-nav a:focus-visible {
+  color: var(--blossom-deep);
+  transform: translateX(-4px);
+}
+
+.side-nav a:hover::before,
+.side-nav a:focus-visible::before {
+  opacity: 1;
+  transform: rotate(150deg) scale(1.15);
+}
+
+.side-nav a:hover::after,
+.side-nav a:focus-visible::after {
+  width: calc(100% - 27px);
+}
+
+.side-nav a:focus-visible {
+  outline: 2px solid var(--blossom-deep);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+.side-nav .ext {
+  margin-left: -4px;
+  opacity: 0.6;
 }
 
 /* ================= Inner pages ================= */
@@ -446,8 +470,4 @@ h1.page-title {
     line-height: 0.95;
   }
 
-  .swan-tag {
-    padding: 8px 12px;
-    font-size: 12.5px;
-  }
 }

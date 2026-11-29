@@ -4,7 +4,7 @@ The site now has a single theme (`pond.css`) in place of the old Bow / Flower to
 - The water ripples under the cursor and bends the pond floor beneath it (a WebGL shader), with sunlight caustics moving across the bottom
 - A cherry blossom branch hangs over the top of the pond and casts a shadow on the floor. Its petals fall, land on the water and drift with the ripples
 - Swans that wander around the pond
-- On the homepage each swan carries one of the site's links. Swans slow down when the cursor is near, so they're easy to click
+- On the homepage, links to each page run down the right-hand side, each marked with a cherry blossom petal. Hovering a link spins its petal and sends a ripple across the water next to it
 - The homepage shows my name in a script font (Pinyon Script) in the bottom-left corner. When the page loads, a cherry blossom petal drifts down onto each letter and the letter blooms into view as the petal lands
 - Visitors who turn on "reduce motion" see a still version
 
@@ -24,6 +24,8 @@ AI prompts used for the redesign:
 - "maybe you only need one tree with more spaced out branches… remove the lily pads… please match the realism vibe of vivians website"
 - "the cherry blossom branch has a level of realism that the swans do not… match the realistic vibe without looking too realistic"
 - "can you place it elsewhere with a different font. maybe the cherry blossoms could fall to reveal the text as well?"
+- "for the swans they have the links on top of them… maybe you access the pages in a different way instead of the swans?"
+- "maybe instead of having to click on a moving object we have links to each page on the right hand side going down? remove paper boats completely"
 
 ## Image Credits
 
@@ -43,8 +45,8 @@ Prompts:
 
 ## External Links List
 
-- https://github.com/denisezonoz — linked from the homepage (index.html), carried by a swan
-- https://www.linkedin.com/in/denisezonoz/ — linked from the homepage (index.html), carried by a swan
+- https://github.com/denisezonoz — linked from the homepage (index.html), right-hand link list
+- https://www.linkedin.com/in/denisezonoz/ — linked from the homepage (index.html), right-hand link list
 - https://docs.google.com/document/d/1dlB9fFciZbo61FsoHbuIMA6CYenldzJEL-zXVIXVWN0/preview — linked from the qualifications page (qualifications.html), resume embed/download
 - https://www.swetamu.com — linked from the activities page (activities.html), SWE External Vice President description
 - https://www.americancampus.com/student-apartments/tx/college-station/u-centre-at-northgate - linked from the activities page (activities.html), UCentre at Northgate description

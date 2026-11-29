@@ -16,7 +16,7 @@
   'use strict';
 
   var isHome = document.body.classList.contains('home');
-  var ASSET_VERSION = '6'; // bump when images change so browsers don't show old cached copies
+  var ASSET_VERSION = '8'; // bump when images change so browsers don't show old cached copies
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // ---------- canvases ----------
@@ -696,12 +696,8 @@
   // Swans (seen from above)
   // ==================================================================
 
-  var tagLinks = [];
-  var tagWrap = document.querySelector('.swan-links');
-  if (isHome && tagWrap) tagLinks = Array.prototype.slice.call(tagWrap.querySelectorAll('a'));
-
   function placeSwans() {
-    var count = isHome ? Math.max(tagLinks.length, 3) : 3;
+    var count = isHome ? (W < 600 ? 2 : 4) : 3;
     if (swans.length === count) {
       swans.forEach(function (s) { s.x = Math.min(s.x, W - 40); s.y = Math.min(s.y, H - 40); });
       return;
@@ -721,8 +717,7 @@
         speed: 0.4,
         base: rand(0.32, 0.5),
         scale: (small ? 0.62 : 0.9) * rand(0.92, 1.08),
-        phase: rand(0, Math.PI * 2),
-        link: tagLinks[i] || null
+        phase: rand(0, Math.PI * 2)
       });
     }
   }
@@ -734,10 +729,7 @@
     return d;
   }
 
-  var hoveredSwan = null;
-
   function updateSwans() {
-    hoveredSwan = null;
     var marginX = Math.min(140, W * 0.13), marginY = Math.min(120, H * 0.15);
     for (var i = 0; i < swans.length; i++) {
       var s = swans[i];
@@ -760,15 +752,10 @@
         var dx = s.x - o.x, dy = s.y - o.y;
         if (dx * dx + dy * dy < 190 * 190) { steer = Math.atan2(dy, dx); break; }
       }
+
       if (steer !== null) s.angle += angleDiff(steer, s.angle) * 0.025;
 
-      // slow down (almost stop) when the cursor is close, so links are easy to click
-      var px = s.x - pointer.x, py = s.y - pointer.y;
-      var near = px * px + py * py < Math.pow(swanSize(s).w * 0.45 + 10, 2);
-      var tagHovered = s.link && (s.link.matches(':hover') || document.activeElement === s.link);
-      if (near && s.link) hoveredSwan = s;
-      var target = (near || tagHovered) ? 0.03 : s.base;
-      s.speed += (target - s.speed) * 0.05;
+      s.speed += (s.base - s.speed) * 0.05;
 
       s.x += Math.cos(s.angle) * s.speed;
       s.y += Math.sin(s.angle) * s.speed;
@@ -785,7 +772,6 @@
         disturb(s.x - ca * sz * 0.38, s.y - sa * sz * 0.38, 1, 12);  // behind the tail
       }
     }
-    document.body.style.cursor = hoveredSwan ? 'pointer' : '';
   }
 
   // The swan image (images/swan.png) is a symmetrical top-down swan facing
@@ -894,14 +880,21 @@
     }
   }
 
-  // keep each link floating just above its swan
-  function positionTags() {
-    for (var i = 0; i < swans.length; i++) {
-      var s = swans[i];
-      if (!s.link) continue;
-      var x = Math.round(s.x), y = Math.round(s.y - swanSize(s).h * 0.75 - 6);
-      s.link.style.transform = 'translate(' + x + 'px,' + y + 'px) translate(-50%, -100%)';
-    }
+  // ==================================================================
+  // Side links (home page): hovering a link sends a ripple across the water
+  // next to it, as if a fingertip touched the pond.
+  // ==================================================================
+
+  var sideNav = isHome ? document.querySelector('.side-nav') : null;
+  if (sideNav) {
+    Array.prototype.forEach.call(sideNav.querySelectorAll('a'), function (a) {
+      var touch = function () {
+        var r = a.getBoundingClientRect();
+        disturb(r.left - 14, r.top + r.height / 2, 2, 120);
+      };
+      a.addEventListener('mouseenter', touch);
+      a.addEventListener('focus', touch);
+    });
   }
 
   // ==================================================================
@@ -927,14 +920,6 @@
   window.addEventListener('pointerdown', function (e) {
     if (e.target.closest && e.target.closest('a, button, iframe')) return;
     disturb(e.clientX, e.clientY, 4, 380);
-    // clicking (or tapping) a swan follows its link
-    for (var j = 0; j < swans.length; j++) {
-      var s = swans[j];
-      if (s.link && Math.hypot(s.x - e.clientX, s.y - e.clientY) < swanSize(s).w * 0.45 + 10) {
-        s.link.click();
-        return;
-      }
-    }
     for (var k = 0; k < 3; k++) spawnPetal(e.clientX + rand(-40, 10), e.clientY - rand(30, 70), true);
   }, { passive: true });
 
@@ -968,7 +953,6 @@
     drawPetals();
     drawSwans(time);
     drawTree(time);
-    positionTags();
   }
 
   var last = 0;
@@ -1016,11 +1000,6 @@
     if (reduceMotion) revealAll();
     else if (document.fonts && document.fonts.ready) document.fonts.ready.then(begin, begin);
     else begin();
-  }
-
-  if (isHome && tagWrap) {
-    tagWrap.classList.add('riding');
-    requestAnimationFrame(function () { tagWrap.classList.add('ready'); });
   }
 
   if (reduceMotion) {
