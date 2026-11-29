@@ -3,40 +3,29 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Portfolio</title>
-  <link rel="stylesheet" id="pagestyle" href="bow.css">
-  <script src="toggle.js" defer></script>
+  <meta name="theme-color" content="#bfe6f1">
+  <title>Portfolio · Denise Zonoz</title>
+  <link rel="stylesheet" href="pond.css?v=9">
+  <script src="pond.js?v=8" defer></script>
 </head>
 <body>
 
-  <nav>
-    <img class="nav-heart nav-heart-left" src="images/heart_button_ai.png" alt="">
-    <a href="index.html">Home</a>
-    <span>|</span>
-    <a href="portfolio.html">Portfolio</a>
-    <span>|</span>
-    <a href="activities.html">Activities</a>
-    <span>|</span>
-    <a href="qualifications.html">Qualifications</a>
-    <span>|</span>
-    <a href="sandbox.html">Sandbox</a>
-    <img class="nav-heart nav-heart-right" src="images/heart_button_ai.png" alt="">
-  </nav>
-
-  <div class="theme-toggle-bar">
-    <div class="theme-toggle-pill">
-      <button type="button" class="btn-bow" onclick="setTheme('bow')">Bow</button>
-      <button type="button" class="btn-flower" onclick="setTheme('flower')">Flower</button>
-    </div>
-  </div>
+  <header class="page-header">
+    <a class="home-link" href="index.html">&larr; back to the <em>pond</em></a>
+    <nav class="page-nav" aria-label="Site">
+      <a href="portfolio.html" aria-current="page">portfolio</a>
+      <a href="activities.html">activities</a>
+      <a href="qualifications.html">qualifications</a>
+    </nav>
+  </header>
 
 
-  <main>
-    <h1 class="name">Portfolio</h1>
+  <main class="page">
+    <h1 class="page-title">portfolio</h1>
 
 
   <section class="portfolio-section">
-    <div class="portfolio-box">
+    <div class="portfolio-box card">
       <h2>Application Intelligence Dashboard Agent</h2>
       <ul>
         <li><strong>Context:</strong> Built during a 12-week summer internship at GE Vernova</li>
@@ -50,7 +39,7 @@
 
 
   <section class="portfolio-section">
-    <div class="portfolio-box">
+    <div class="portfolio-box card">
       <h2>ServiceNow Knowledge Base Migration Agent</h2>
       <ul>
         <li><strong>Context:</strong> Built during a 1-week business case at my summer internship at GE Vernova</li>
@@ -62,7 +51,7 @@
   </section>
 
   <section class="portfolio-section">
-    <div class="portfolio-box">
+    <div class="portfolio-box card">
       <h2>Find It A&M</h2>
       <ul>
         <li><strong>Context:</strong> Built as a project through Aggie Coding Club</li>

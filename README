@@ -1,3 +1,30 @@
+## Cherry Blossom Pond Redesign
+
+The site now has a single theme (`pond.css`) in place of the old Bow / Flower toggle. `pond.js` draws every page as a light blue pond seen from above:
+- The water ripples under the cursor and bends the pond floor beneath it (a WebGL shader), with sunlight caustics moving across the bottom
+- A cherry blossom branch hangs over the top of the pond and casts a shadow on the floor. Its petals fall, land on the water and drift with the ripples
+- Swans that wander around the pond
+- On the homepage each swan carries one of the site's links. Swans slow down when the cursor is near, so they're easy to click
+- The homepage shows my name in a script font (Pinyon Script) in the bottom-left corner. When the page loads, a cherry blossom petal drifts down onto each letter and the letter blooms into view as the petal lands
+- Visitors who turn on "reduce motion" see a still version
+
+The water ripples, light and motion are done in code. The images were generated with Figma AI:
+- `images/cherry-branch.png`: "A single elegant cherry blossom (sakura) branch photographed from directly above, as if looking straight down at it hanging over a pond… blossoms spread out sparsely along the twigs in small groups of two or three… Isolated on a fully transparent background"
+- `images/petals.png`: "Four individual loose cherry blossom (sakura) petals, photographed from directly above, arranged in a neat 2 by 2 grid… Isolated on a fully transparent background"
+- `images/swan.png`: "A white mute swan seen from exactly straight above, a perfectly top-down orthographic bird's-eye view… perfectly symmetrical left-to-right… the neck stretches straight forward along the same centre line… we see the TOP of the small head… Soft realism with a gentle painterly finish… Isolated on a fully transparent background"
+- `images/pond-floor.jpg`: "The bottom of a clear, shallow pond photographed from directly above… Fine pale cream sand with scattered smooth rounded pebbles… Soft realism with a slightly dreamy, painterly softness, low contrast, bright and light overall with a faint cool aqua tint"
+
+Each swan is drawn in two pieces, the body and the head + neck. The head turns as one solid piece from the base of the neck, leading into turns, so the face is never distorted.
+
+The branch bends gently in the breeze. It's drawn in thin slices that move more the farther they are from the trunk, so a slow wave runs out to the tips. The sandbox page has been removed. The Figma AI images credited below belong to the earlier two-theme version and aren't used anymore.
+
+AI prompts used for the redesign:
+- "can you completely alter the repository in a new branch with only one style as opposed to two with a cherry blossom pond with pink vibes and maybe swans instead of koi"
+- "the pink is too much feel free to use blue for the pond LIGHT blue. the home page doesnt need a white background that covers the water and swans. you can remove sandbox completely"
+- "maybe you only need one tree with more spaced out branches… remove the lily pads… please match the realism vibe of vivians website"
+- "the cherry blossom branch has a level of realism that the swans do not… match the realistic vibe without looking too realistic"
+- "can you place it elsewhere with a different font. maybe the cherry blossoms could fall to reveal the text as well?"
+
 ## Image Credits
 
 All images on this site were AI-generated.
@@ -16,8 +43,8 @@ Prompts:
 
 ## External Links List
 
-- https://github.com/denisezonoz — linked from the homepage (index.html), social icons
-- https://www.linkedin.com/in/denisezonoz/ — linked from the homepage (index.html), social icons
+- https://github.com/denisezonoz — linked from the homepage (index.html), carried by a swan
+- https://www.linkedin.com/in/denisezonoz/ — linked from the homepage (index.html), carried by a swan
 - https://docs.google.com/document/d/1dlB9fFciZbo61FsoHbuIMA6CYenldzJEL-zXVIXVWN0/preview — linked from the qualifications page (qualifications.html), resume embed/download
 - https://www.swetamu.com — linked from the activities page (activities.html), SWE External Vice President description
 - https://www.americancampus.com/student-apartments/tx/college-station/u-centre-at-northgate - linked from the activities page (activities.html), UCentre at Northgate description
@@ -30,11 +57,3 @@ Prompts:
 **How feedback was incorporated:**
 - Added multiple bows (6 total) arranged in a staggered grid, each in a distinct color (pink, purple, orange, blue, green) instead of a single repeated bow.
 - I made the background for the bows page more complex, striped with 2 shades of pink. I also did this with the flowers style, and added a gradient background with pink and green.
-
-## AI Prompt History — Sandbox Page
-
-- "can you create an html page where there are multiple bows made of ribbon that unfold when you pull the bottoms"
-- "here is an html file for my AI generated page, can you add the nav bar to it so i can get to it"
-- "remove all of the words underneath each individual bow"
-- "can you make the edges of the ribbon V-shaped?"
-- "at the end of this page on top of a flowing ribbon, can you add these prompts that i used to generate the page"

@@ -3,39 +3,28 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Activities</title>
-  <link rel="stylesheet" id="pagestyle" href="bow.css">
-  <script src="toggle.js" defer></script>
+  <meta name="theme-color" content="#bfe6f1">
+  <title>Activities · Denise Zonoz</title>
+  <link rel="stylesheet" href="pond.css?v=9">
+  <script src="pond.js?v=8" defer></script>
 </head>
 <body>
 
-  <nav>
-    <img class="nav-heart nav-heart-left" src="images/heart_button_ai.png" alt="">
-    <a href="index.html">Home</a>
-    <span>|</span>
-    <a href="portfolio.html">Portfolio</a>
-    <span>|</span>
-    <a href="activities.html">Activities</a>
-    <span>|</span>
-    <a href="qualifications.html">Qualifications</a>
-    <span>|</span>
-    <a href="sandbox.html">Sandbox</a>
-    <img class="nav-heart nav-heart-right" src="images/heart_button_ai.png" alt="">
-  </nav>
+  <header class="page-header">
+    <a class="home-link" href="index.html">&larr; back to the <em>pond</em></a>
+    <nav class="page-nav" aria-label="Site">
+      <a href="portfolio.html">portfolio</a>
+      <a href="activities.html" aria-current="page">activities</a>
+      <a href="qualifications.html">qualifications</a>
+    </nav>
+  </header>
 
-  <div class="theme-toggle-bar">
-    <div class="theme-toggle-pill">
-      <button type="button" class="btn-bow" onclick="setTheme('bow')">Bow</button>
-      <button type="button" class="btn-flower" onclick="setTheme('flower')">Flower</button>
-    </div>
-  </div>
-
-  <main>
-    <h1 class="name">Activities</h1>
+  <main class="page">
+    <h1 class="page-title">activities</h1>
 
 
     <section class="activities-section">
-    <div class="activities-box">
+    <div class="activities-box card">
       <h2>Society of Women Engineers</h2>
       <h3>External Vice President</h3>
      <p>As Vice President of External Affairs, I directly manage a team of 11 officers overseeing service, outreach, and professional development initiatives for <a href="https://www.swetamu.com" target="_blank" rel="noopener">SWE-TAMU</a>. I plan and lead our annual Officer Retreat with a $1,250 budget, as well as Camp SWE, our flagship leadership conference, with a $5,000 budget, designing team-building activities to strengthen collaboration across the chapter. I also resolve conflicts within the officer team, ensuring our leadership stays cohesive and focused on our goals.</p>
@@ -43,7 +32,7 @@
   </section>
 
   <section class="activities-section">
-    <div class="activities-box">
+    <div class="activities-box card">
       <h2>Society of Women Engineers</h2>
       <h3>Socials Officer</h3>
       <p>As Socials Officer, I catered 7 general meetings per semester with a total budget of $3,500, and planned 2 social events each semester to build community within the chapter. I also planned and catered the annual SWE Banquet, managing logistics and budget for our chapter's largest social event of the year.</p>
@@ -51,7 +40,7 @@
   </section>
 
   <section class="activities-section">
-    <div class="activities-box">
+    <div class="activities-box card">
       <h2>Aggie Coding Club</h2>
       <h3>General Member</h3>
       <p>Being a member in ACC has helped me with full-stack web app development. A project I worked on through ACC is in my portfolio, where I collaborated with peers.
@@ -60,7 +49,7 @@
   </section>
 
   <section class="activities-section">
-    <div class="activities-box">
+    <div class="activities-box card">
       <h2>UCentre at Northgate</h2>
       <h3>Community Assistant</h3>
       <p>As a Community Assistant at <a href="https://www.americancampus.com/student-apartments/tx/college-station/u-centre-at-northgate" target="_blank" rel="noopener">UCentre at Northgate</a>, I coordinate leasing and resident services for a 700+ resident community, organizing events and managing resident documentation.</p>
