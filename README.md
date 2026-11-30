@@ -1,8 +1,8 @@
-# denisezonoz.github.io
+# denisezonoz-personal-website
 
 My personal website: projects, experience, and a bit about me.
 
-**Live site:** https://denisezonoz.github.io
+**Live site:** www.denisezonoz.com
 
 ## Pages
 
